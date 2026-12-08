@@ -1,5 +1,5 @@
 // Dibuat otomatis oleh tool/make_sw.js — jangan diedit manual.
-const VERSION = 'e392e9044a09';
+const VERSION = 'f8835593da1d';
 const CACHE = 'ende-gkppd-app-' + VERSION;
 const MUSIC = 'ende-gkppd-musik-v1'; // lagu yang pernah diputar (tetap ada saat update)
 const SMALL = ["./",".last_build_id","assets/AssetManifest.bin","assets/AssetManifest.bin.json","assets/FontManifest.json","assets/assets/data/lyrics.json","assets/assets/data/songs.json","assets/assets/lyrics/README.txt","assets/fonts/MaterialIcons-Regular.otf","assets/packages/cupertino_icons/assets/CupertinoIcons.ttf","assets/packages/material_ui/shaders/ink_sparkle.frag","assets/packages/wakelock_plus/assets/no_sleep.js","assets/shaders/ink_sparkle.frag","assets/shaders/stretch_effect.frag","favicon.png","flutter.js","flutter_bootstrap.js","icons/Icon-192.png","icons/Icon-512.png","icons/Icon-maskable-192.png","icons/Icon-maskable-512.png","icons/apple-touch-icon.png","manifest.json","version.json"];
