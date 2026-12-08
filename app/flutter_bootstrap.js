@@ -45,8 +45,18 @@ _flutter.buildConfig = {"engineRevision":"371f77202a73e8dff57a8b3bff75bca55c090a
 // agar aplikasi tetap terbuka tanpa internet.
 _flutter.loader.load({ config: { canvasKitBaseUrl: 'canvaskit/' } });
 
-// Service worker buatan sendiri (sw.js, dibuat oleh tool/make_sw.js):
-// menyimpan aplikasi & lirik di HP supaya bisa dibuka offline.
+// Service worker buatan sendiri (sw.js, dibuat oleh tool/make_sw.js).
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js'); });
+  navigator.serviceWorker.register('sw.js');
+  // Setelah aplikasi tampil: beri tahu file apa saja yang dipakai HP ini,
+  // supaya disimpan untuk offline (diambil dari cache browser, tanpa unduh ulang).
+  window.addEventListener('flutter-first-frame', function () {
+    setTimeout(function () {
+      navigator.serviceWorker.ready.then(function (reg) {
+        var urls = performance.getEntriesByType('resource').map(function (e) { return e.name; });
+        urls.push(location.href);
+        if (reg.active) reg.active.postMessage({ cache: urls });
+      });
+    }, 3000);
+  });
 }
