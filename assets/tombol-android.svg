@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="84" viewBox="0 0 360 84">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34C77B"/><stop offset="1" stop-color="#11875A"/></linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <clipPath id="pill"><rect x="2" y="2" width="356" height="80" rx="40"/></clipPath>
+  </defs>
+  <rect x="2" y="2" width="356" height="80" rx="40" fill="url(#bg)"/>
+  <rect x="2" y="2" width="356" height="40" fill="url(#shine)" clip-path="url(#pill)"/>
+  <rect x="2.5" y="2.5" width="355" height="79" rx="39.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.35"/>
+  <circle cx="44" cy="42" r="28" fill="#FFFFFF"/>
+  <g transform="translate(29 27) scale(1.25)" fill="#11875A"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.22A11.4 11.4 0 0012 8.04c-1.74 0-3.4.39-4.88 1.08L5.25 5.9a.4.4 0 00-.69.4l1.84 3.18C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></g>
+  <text x="86" y="40" fill="#FFFFFF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="23" font-weight="700">Download Android</text>
+  <text x="86" y="63" fill="#FFFFFF" fill-opacity="0.85" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15">File APK · gratis · Android 7.0+</text>
+</svg>

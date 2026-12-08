@@ -8,11 +8,11 @@
 
 <br>
 
-<a href="https://github.com/banurea/ende-gkppd-app/releases/latest/download/Ende-GKPPD.apk">
-  <img src="assets/tombol-download.svg" width="340" alt="Download APK Ende GKPPD">
-</a>
+<a href="https://github.com/banurea/ende-gkppd-app/releases/latest/download/Ende-GKPPD.apk"><img src="assets/tombol-android.svg" width="300" alt="Download untuk Android"></a>
+&nbsp;
+<a href="https://banurea.github.io/ende-gkppd-app/app/"><img src="assets/tombol-iphone.svg" width="300" alt="Buka di iPhone"></a>
 
-<sub>Versi terbaru · Android 7.0 ke atas · <a href="https://github.com/banurea/ende-gkppd-app/releases">semua versi</a></sub>
+<sub>🌐 Halaman resmi: <a href="https://banurea.github.io/ende-gkppd-app/"><b>banurea.github.io/ende-gkppd-app</b></a> · <a href="https://github.com/banurea/ende-gkppd-app/releases">semua versi Android</a></sub>
 
 <br><br>
 
@@ -31,8 +31,8 @@
 | 📖 **Buku Ende & Suplemen** | 556 lagu Buku Ende, 21 lagu Suplemen, dan Liturgi — cari cepat lewat nomor atau judul. |
 | 🎵 **Musik pengiring** | Setiap lagu ada musiknya, dengan pilihan jumlah ayat, tempo, nada (transpose), dan timer tidur. |
 | 📝 **Buku Lirik** | Baca lirik tanpa musik, buka nomor langsung, geser antar lagu. Ukuran dan gaya huruf bisa diatur. |
-| 📺 **Mode Proyektor** | Tampilkan lirik ke TV / InFocus lewat kabel HDMI, Miracast, atau browser laptop di Wi-Fi yang sama. Pindah ayat dari HP. |
-| 📥 **Mode Offline** | Simpan lagu ke HP, lalu putar tanpa internet — cocok untuk di gereja. |
+| 📺 **Mode Proyektor** <sub>(Android)</sub> | Tampilkan lirik ke TV / InFocus lewat kabel HDMI, Miracast, atau browser laptop di Wi-Fi yang sama. Pindah ayat dari HP. |
+| 📥 **Mode Offline** | Android: simpan semua lagu ke HP. iPhone/web: aplikasi, lirik, dan lagu yang sudah pernah diputar tetap bisa dibuka tanpa internet. |
 | ❤️ **Koleksi** | Lagu favorit, playlist sendiri, dan riwayat putar. |
 
 <div align="center">
@@ -42,15 +42,26 @@
 
 ## 📲 Cara Install
 
-1. Ketuk tombol **Download APK** di atas dari HP Android.
+### 🤖 Android
+
+1. Ketuk tombol **Download Android** di atas dari HP Android.
 2. Setelah selesai, buka file **Ende-GKPPD.apk**.
 3. Jika muncul *"Install aplikasi tidak dikenal"*, ketuk **Setelan** → aktifkan **Izinkan dari sumber ini**, lalu kembali dan ketuk **Install**.
 4. Jika muncul peringatan Play Protect, ketuk **Detail lainnya → Tetap install**.
 5. Buka **Ende GKPPD**. Musik diunduh saat lagu diputar, jadi butuh internet — atau simpan dulu lewat **Mode Offline**.
 
+### 🍎 iPhone / iPad
+
+1. Buka **[banurea.github.io/ende-gkppd-app](https://banurea.github.io/ende-gkppd-app/)** di **Safari**, lalu ketuk **Buka di iPhone**.
+2. Ketuk tombol **Bagikan** (kotak dengan panah ke atas) di bawah layar.
+3. Pilih **Tambahkan ke Layar Utama** → **Tambah**.
+4. Buka **Ende GKPPD** dari ikon di layar utama, seperti aplikasi biasa.
+
+> Versi iPhone adalah versi web: gratis dan tanpa App Store. Mode Proyektor hanya ada di Android.
+
 ## 🔄 Update
 
-Download APK versi terbaru dari tombol yang sama, lalu install di atas aplikasi lama. Data, favorit, dan lagu tersimpan tidak hilang.
+Android: download APK terbaru dari tombol yang sama, lalu install di atas aplikasi lama. Data, favorit, dan lagu tersimpan tidak hilang. iPhone: otomatis selalu versi terbaru.
 
 ---
 
