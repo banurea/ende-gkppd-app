@@ -16,11 +16,11 @@
 
 <br><br>
 
-<img src="assets/screenshots/1-beranda.jpg" width="180" alt="Beranda">&nbsp;
-<img src="assets/screenshots/2-jelajah.jpg" width="180" alt="Jelajah lagu">&nbsp;
-<img src="assets/screenshots/3-pemutar.jpg" width="180" alt="Pemutar musik">&nbsp;
-<img src="assets/screenshots/4-lirik.jpg" width="180" alt="Lirik lagu">&nbsp;
-<img src="assets/screenshots/5-proyektor.jpg" width="180" alt="Mode proyektor">
+<img src="assets/screenshots/1-beranda.jpg" width="150" alt="Beranda">&nbsp;
+<img src="assets/screenshots/2-jelajah.jpg" width="150" alt="Jelajah lagu">&nbsp;
+<img src="assets/screenshots/3-pemutar.jpg" width="150" alt="Pemutar musik">&nbsp;
+<img src="assets/screenshots/4-lirik.jpg" width="150" alt="Lirik lagu">&nbsp;
+<img src="assets/screenshots/5-proyektor.jpg" width="150" alt="Mode proyektor">
 
 </div>
 
