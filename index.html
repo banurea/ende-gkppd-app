@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ende GKPPD — Buku Ende di genggamanmu</title>
+  <meta name="description" content="Aplikasi Buku Ende GKPPD: 556 lagu Buku Ende, Suplemen & Liturgi lengkap dengan lirik dan musik pengiring. Gratis untuk Android & iPhone.">
+  <meta name="theme-color" content="#0F1A2E">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Pratinjau saat dibagikan (Facebook, WhatsApp, dll.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ende GKPPD">
+  <meta property="og:title" content="Ende GKPPD — Buku Ende di genggamanmu">
+  <meta property="og:description" content="556 lagu Buku Ende, Suplemen & Liturgi lengkap dengan lirik dan musik pengiring. Gratis untuk Android & iPhone.">
+  <meta property="og:url" content="https://banurea.github.io/ende-gkppd-app/">
+  <meta property="og:image" content="https://banurea.github.io/ende-gkppd-app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aplikasi Ende GKPPD">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    :root { --bg: #0B1424; --bg2: #13233F; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.1);
+            --fg: #EAF1FC; --muted: #9DB2D3; --blue: #4C8DF6; --blue2: #1D4ED8; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--fg); background: radial-gradient(1200px 700px at 70% -10%, #23407A 0%, transparent 60%), linear-gradient(180deg, var(--bg2), var(--bg) 60%);
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: #8DB8FF; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero { padding: 56px 0 28px; text-align: center; }
+    .logo { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 16px 50px rgba(76,141,246,.35); }
+    h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.05; margin: 22px 0 10px; letter-spacing: -.02em; }
+    .tag { font-size: clamp(17px, 2.6vw, 20px); color: var(--muted); margin: 0 auto; max-width: 560px; }
+    .by { margin-top: 8px; color: #7FA6E6; font-weight: 600; font-size: 15px; }
+
+    /* Tombol */
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 32px 0 12px; }
+    .btn { display: flex; align-items: center; gap: 14px; min-width: 270px; padding: 14px 24px 14px 16px; border-radius: 999px; text-decoration: none; color: #fff;
+           transition: transform .15s, box-shadow .15s; border: 1px solid rgba(255,255,255,.28); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn .ic { width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+    .btn .ic svg { width: 26px; height: 26px; }
+    .btn b { display: block; font-size: 19px; line-height: 1.2; }
+    .btn small { display: block; font-size: 13px; opacity: .85; }
+    .btn.android { background: linear-gradient(135deg, #34C77B, #11875A); box-shadow: 0 10px 30px rgba(52,199,123,.3); }
+    .btn.android svg { fill: #11875A; }
+    .btn.ios { background: linear-gradient(135deg, var(--blue), var(--blue2)); box-shadow: 0 10px 30px rgba(76,141,246,.35); }
+    .btn.ios svg { fill: var(--blue2); }
+    .btn.you { outline: 3px solid rgba(255,255,255,.55); outline-offset: 3px; }
+    .note { color: var(--muted); font-size: 13px; text-align: center; }
+
+    /* Screenshot */
+    .shots { display: flex; gap: 16px; padding: 34px 0 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots figure:first-child { margin-left: auto !important; } .shots figure:last-child { margin-right: auto !important; }
+    .shots figure { margin: 0; flex: none; text-align: center; scroll-snap-align: center; }
+    .shots img { width: 190px; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); display: block; }
+    .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    /* Fitur */
+    h2 { font-size: 28px; margin: 56px 0 18px; text-align: center; letter-spacing: -.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .f { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+    .f .e { font-size: 26px; }
+    .f h3 { margin: 8px 0 6px; font-size: 17px; }
+    .f p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 2px 8px; border-radius: 99px; background: rgba(52,199,123,.15); color: #6EE7A8; margin-left: 6px; vertical-align: 2px; }
+    .tv { margin: 26px auto 0; max-width: 760px; text-align: center; }
+    .tv img { width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+    .tv p { color: var(--muted); font-size: 13px; }
+
+    /* Cara install */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .s { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; }
+    .s h3 { margin: 0 0 10px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .s ol { margin: 0; padding-left: 20px; }
+    .s li { margin: 7px 0; }
+    .s .hint { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+    .share { display: inline-block; vertical-align: -3px; width: 18px; height: 18px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 56px 0 40px; }
+    footer b { color: var(--fg); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo" src="assets/icon.png" alt="Logo Ende GKPPD">
+      <h1>Ende GKPPD</h1>
+      <p class="tag">Buku Ende GKPPD di genggamanmu — lagu, lirik, dan musik pengiring dalam satu aplikasi.</p>
+      <div class="by">by Ferdo Banurea</div>
+
+      <div class="btns">
+        <a class="btn android" id="b-android" href="https://github.com/banurea/ende-gkppd-app/releases/latest/download/Ende-GKPPD.apk">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.22A11.4 11.4 0 0012 8.04c-1.74 0-3.4.39-4.88 1.08L5.25 5.9a.4.4 0 00-.69.4l1.84 3.18C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg></span>
+          <span><b>Download untuk Android</b><small>File APK · gratis · Android 7.0+</small></span>
+        </a>
+        <a class="btn ios" id="b-ios" href="app/">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.93 1.16 9.2.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 2.99-.75 1.4 0 1.79.75 3.01.73 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28z"/></svg></span>
+          <span><b>Buka di iPhone</b><small>Versi web · tanpa install · gratis</small></span>
+        </a>
+      </div>
+      <p class="note">Laptop / HP lain? <a href="app/">Buka versi web</a> langsung di browser. · <a href="#cara-install">Cara install</a></p>
+    </section>
+
+    <section class="shots" aria-label="Tampilan aplikasi">
+      <figure><img src="assets/1-beranda.jpg" alt="Beranda" loading="lazy"><figcaption>Beranda</figcaption></figure>
+      <figure><img src="assets/2-jelajah.jpg" alt="Jelajah lagu" loading="lazy"><figcaption>Jelajah lagu</figcaption></figure>
+      <figure><img src="assets/3-pemutar.jpg" alt="Pemutar musik" loading="lazy"><figcaption>Pemutar musik</figcaption></figure>
+      <figure><img src="assets/4-lirik.jpg" alt="Lirik" loading="lazy"><figcaption>Lirik</figcaption></figure>
+      <figure><img src="assets/5-proyektor.jpg" alt="Mode Proyektor" loading="lazy"><figcaption>Mode Proyektor</figcaption></figure>
+    </section>
+
+    <h2>Fitur</h2>
+    <section class="grid">
+      <div class="f"><div class="e">📖</div><h3>Buku Ende, Suplemen & Liturgi</h3><p>556 lagu Buku Ende dan 21 lagu Suplemen. Cari cepat lewat nomor atau judul.</p></div>
+      <div class="f"><div class="e">🎵</div><h3>Musik pengiring</h3><p>Setiap lagu ada musiknya, lengkap dengan pilihan tempo, nada (transpose), antrean, dan timer.</p></div>
+      <div class="f"><div class="e">📝</div><h3>Buku Lirik</h3><p>Baca lirik tanpa musik, buka nomor langsung, geser antar lagu. Ukuran huruf bisa diatur.</p></div>
+      <div class="f"><div class="e">❤️</div><h3>Koleksi</h3><p>Simpan lagu favorit, buat playlist sendiri, dan lihat riwayat putar.</p></div>
+      <div class="f"><div class="e">📺</div><h3>Mode Proyektor <span class="pill">ANDROID</span></h3><p>Tampilkan lirik ke TV / InFocus lewat HDMI, Miracast, atau browser laptop. Pindah ayat dari HP.</p></div>
+      <div class="f"><div class="e">📥</div><h3>Mode Offline</h3><p>Android: simpan semua lagu & musik di HP. iPhone/web: aplikasi & lirik tetap bisa dibuka tanpa internet.</p></div>
+    </section>
+    <div class="tv"><img src="assets/proyektor-tv.jpg" alt="Lirik di layar TV / proyektor" loading="lazy"><p>Tampilan lirik di layar TV / proyektor</p></div>
+
+    <h2 id="cara-install">Cara install</h2>
+    <section class="steps">
+      <div class="s">
+        <h3>🤖 Android</h3>
+        <ol>
+          <li>Ketuk <b>Download untuk Android</b> di atas.</li>
+          <li>Buka file <b>Ende-GKPPD.apk</b> yang sudah terunduh.</li>
+          <li>Jika muncul <i>"Install aplikasi tidak dikenal"</i>: ketuk <b>Setelan</b> → aktifkan <b>Izinkan dari sumber ini</b> → kembali → <b>Install</b>.</li>
+          <li>Jika muncul peringatan Play Protect: <b>Detail lainnya → Tetap install</b>.</li>
+        </ol>
+        <p class="hint">Update: download lagi dari tombol yang sama, install di atas aplikasi lama — data tidak hilang.</p>
+      </div>
+      <div class="s">
+        <h3>🍎 iPhone / iPad</h3>
+        <ol>
+          <li>Buka halaman ini di <b>Safari</b>, lalu ketuk <b>Buka di iPhone</b>.</li>
+          <li>Ketuk tombol <b>Bagikan</b> <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg> di bawah layar.</li>
+          <li>Pilih <b>Tambahkan ke Layar Utama</b> → <b>Tambah</b>.</li>
+          <li>Ikon <b>Ende GKPPD</b> muncul di layar utama — buka dari situ seperti aplikasi biasa.</li>
+        </ol>
+        <p class="hint">Musik diputar lewat internet. Lirik tetap bisa dibuka tanpa internet setelah sekali dibuka.</p>
+      </div>
+    </section>
+
+    <footer>Dibuat dengan ❤️ oleh <b>Ferdo Banurea</b> untuk jemaat GKPPD<br><a href="https://github.com/banurea/ende-gkppd-app">github.com/banurea/ende-gkppd-app</a></footer>
+  </main>
+  <script>
+    // Tandai tombol yang cocok dengan HP pengunjung.
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) document.getElementById('b-ios').classList.add('you');
+    else if (/Android/.test(ua)) document.getElementById('b-android').classList.add('you');
+  </script>
+</body>
+</html>
