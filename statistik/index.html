@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistik — Ende GKPPD</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F1A2E">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <style>
+    :root { --bg: #0B1424; --bg2: #13233F; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.1); --fg: #EAF1FC; --muted: #9DB2D3; --blue: #4C8DF6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--fg); background: linear-gradient(180deg, var(--bg2), var(--bg) 50%) fixed;
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }
+    header { display: flex; align-items: center; gap: 14px; }
+    header img { width: 52px; height: 52px; border-radius: 13px; }
+    h1 { font-size: 26px; margin: 0; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
+    a { color: #8DB8FF; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 8px; }
+    .c { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 8px; text-align: center; }
+    .c b { display: block; font-size: clamp(22px, 6vw, 32px); }
+    .c span { color: var(--muted); font-size: 12.5px; }
+    h2 { font-size: 18px; margin: 30px 0 10px; }
+    .rows { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 14px; }
+    .r { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 56px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+    .r:last-child { border-bottom: 0; }
+    .bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.07); overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #4C8DF6, #34C77B); }
+    .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .empty { color: var(--muted); padding: 12px 0; font-size: 14px; }
+    .note { color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../assets/icon.png" alt="">
+      <div><h1>Statistik Ende GKPPD</h1><p>Diperbarui setiap halaman ini dibuka · <a href="../">kembali</a></p></div>
+    </header>
+
+    <div class="cards">
+      <div class="c"><b id="c-pengunjung">…</b><span>👀 pengunjung</span></div>
+      <div class="c"><b id="c-kunjungan">…</b><span>🔁 kali dibuka</span></div>
+      <div class="c"><b id="c-download">…</b><span>📥 download Android</span></div>
+    </div>
+
+    <h2>📍 Pengunjung per provinsi</h2>
+    <div class="rows" id="prov"><div class="empty">Memuat…</div></div>
+
+    <h2>🌏 Dari luar negeri</h2>
+    <div class="rows" id="neg"><div class="empty">Memuat…</div></div>
+
+    <p class="note">
+      <b>Pengunjung</b> = HP/browser berbeda (dihitung sekali). <b>Kali dibuka</b> = setiap kali halaman atau aplikasi web dibuka.
+      Daerah diperkirakan dari jaringan internet pengunjung (tingkat provinsi), jadi bisa meleset — misalnya terbaca lokasi
+      server operator seluler. Alamat IP tidak disimpan. Dihitung sejak 8 Desember 2026.
+    </p>
+  </div>
+
+  <script src="../stat.js"></script>
+  <script>
+    (function () {
+      var S = window.EndeStat, fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
+      // Ambil banyak angka sekaligus, paling banyak 6 permintaan bersamaan.
+      function getAll(keys) {
+        var out = {}, i = 0;
+        function next() { if (i >= keys.length) return Promise.resolve(); var k = keys[i++]; return S.get(k).then(function (v) { out[k] = v || 0; return next(); }); }
+        var lanes = []; for (var j = 0; j < 6; j++) lanes.push(next());
+        return Promise.all(lanes).then(function () { return out; });
+      }
+      function render(el, list) {
+        list = list.filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v; });
+        if (!list.length) { el.innerHTML = '<div class="empty">Belum ada.</div>'; return; }
+        var max = list[0].v;
+        el.innerHTML = list.map(function (x) {
+          return '<div class="r"><span>' + x.name + '</span><div class="bar"><i style="width:' + Math.max(3, x.v / max * 100) + '%"></i></div><span class="n">' + fmt(x.v) + '</span></div>';
+        }).join('');
+      }
+      var provKeys = S.PROV.map(function (p) { return 'wil-' + p[0]; }).concat(['wil-lainnya', 'wil-tidak-diketahui']);
+      var negKeys = Object.keys(S.NEG).map(function (c) { return 'neg-' + c.toLowerCase(); }).concat(['neg-lainnya']);
+      getAll(['pengunjung', 'kunjungan'].concat(provKeys, negKeys)).then(function (v) {
+        document.getElementById('c-pengunjung').textContent = fmt(v.pengunjung);
+        document.getElementById('c-kunjungan').textContent = fmt(v.kunjungan);
+        render(document.getElementById('prov'), S.PROV.map(function (p) { return { name: p[1], v: v['wil-' + p[0]] }; })
+          .concat([{ name: '<span class="muted">Indonesia, provinsi lain/tak terbaca</span>', v: v['wil-lainnya'] }, { name: '<span class="muted">Tidak diketahui</span>', v: v['wil-tidak-diketahui'] }]));
+        render(document.getElementById('neg'), Object.keys(S.NEG).map(function (c) { return { name: S.NEG[c], v: v['neg-' + c.toLowerCase()] }; })
+          .concat([{ name: 'Negara lain', v: v['neg-lainnya'] }]));
+      });
+      fetch('https://api.github.com/repos/banurea/ende-gkppd-app/releases?per_page=100').then(function (r) { return r.json(); }).then(function (rs) {
+        var n = 0; rs.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/\.apk$/i.test(a.name)) n += a.download_count; }); });
+        document.getElementById('c-download').textContent = fmt(n);
+      }).catch(function () { document.getElementById('c-download').textContent = '–'; });
+    })();
+  </script>
+</body>
+</html>

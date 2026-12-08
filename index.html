@@ -83,6 +83,12 @@
     .s .hint { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
     .share { display: inline-block; vertical-align: -3px; width: 18px; height: 18px; }
 
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 56px; }
+    .st { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 10px; text-align: center; text-decoration: none; color: var(--fg); }
+    .st b { display: block; font-size: clamp(24px, 6vw, 34px); line-height: 1.1; }
+    .st span { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .st.link { border-color: rgba(76,141,246,.45); }
+    .st.link:hover { background: rgba(76,141,246,.12); }
     footer { text-align: center; color: var(--muted); font-size: 14px; padding: 56px 0 40px; }
     footer b { color: var(--fg); }
   </style>
@@ -151,8 +157,28 @@
       </div>
     </section>
 
+    <section class="stats" aria-label="Statistik">
+      <div class="st"><b id="st-pengunjung">–</b><span>👀 pengunjung</span></div>
+      <div class="st"><b id="st-download">–</b><span>📥 download Android</span></div>
+      <a class="st link" href="statistik/"><b>📊</b><span>Lihat statistik &amp; daerah</span></a>
+    </section>
+
     <footer>Dibuat dengan ❤️ oleh <b>Ferdo Banurea</b> untuk jemaat GKPPD<br><a href="https://github.com/banurea/ende-gkppd-app">github.com/banurea/ende-gkppd-app</a></footer>
   </main>
+  <script src="stat.js"></script>
+  <script>
+    (function () {
+      var fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
+      // Beri jeda agar kunjungan ini sudah ikut terhitung.
+      setTimeout(function () {
+        EndeStat.get('pengunjung').then(function (v) { if (v != null) document.getElementById('st-pengunjung').textContent = fmt(v); });
+      }, 1500);
+      fetch('https://api.github.com/repos/banurea/ende-gkppd-app/releases?per_page=100').then(function (r) { return r.json(); }).then(function (rs) {
+        var n = 0; rs.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/\.apk$/i.test(a.name)) n += a.download_count; }); });
+        document.getElementById('st-download').textContent = fmt(n);
+      }).catch(function () {});
+    })();
+  </script>
   <script>
     // Tandai tombol yang cocok dengan HP pengunjung.
     var ua = navigator.userAgent;
